@@ -1,0 +1,50 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Fredoka,system-ui,sans-serif;background:radial-gradient(circle at 50% 30%,#8a4a72,#321a3a 75%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+button,input{font:inherit;color:inherit;border:0}
+button{cursor:pointer;background:#ff7a66;border-radius:14px;padding:10px 16px;color:#2a1630;font-weight:600;transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.93)}
+:focus-visible{outline:3px solid #7df0d8;outline-offset:2px}
+main{display:flex;gap:28px;align-items:center}
+.phone{width:320px;height:660px;background:#241330;border-radius:42px;border:6px solid #140a1c;box-shadow:0 30px 60px #0007;padding:22px 18px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+#hero{height:700px;background:linear-gradient(#2bb3a3 -20%,#1d5c73 45%,#241330);align-items:center}
+header{text-align:center;margin-bottom:14px}h2{font-weight:600;font-size:22px}small{opacity:.7}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#log p{max-width:85%;padding:10px 14px;border-radius:18px;animation:pop .3s}
+.in{background:#fff1e6;color:#2a1630;align-self:flex-start;border-bottom-left-radius:4px!important}
+.out{background:#2bb3a3;color:#08221f;align-self:flex-end;border-bottom-right-radius:4px!important}
+.voice{display:flex;gap:8px;align-items:center}.voice button{padding:4px 10px}
+#wave{display:flex;gap:2px;align-items:center;height:28px}#wave i{width:3px;background:#b79bb8;border-radius:2px}#wave i.on{background:#e3483a}
+#rate button{background:none;padding:2px 4px;font-size:28px;color:#cbb6cc}#rate button.on{color:#e3483a}
+#send{display:flex;gap:6px;margin-top:10px;background:#ffffff1c;padding:6px;border-radius:20px}
+#msg{flex:1;min-width:0;background:none;padding-left:8px}#msg::placeholder{color:#fff9}
+.stats{display:flex;justify-content:space-between;width:100%;gap:12px}
+.stats i{display:inline-block;width:100px;height:12px;background:#140a1c88;border-radius:8px;overflow:hidden;vertical-align:middle}
+.stats b{display:block;height:100%;width:70%;background:#7df0d8;transition:width .4s}
+h1{font-size:54px;font-weight:600;margin-top:18px;line-height:1}
+#sea{flex:1;width:100%;position:relative;display:grid;place-items:center}
+#diver{width:220px;cursor:pointer;animation:float 4s ease-in-out infinite;overflow:visible}
+#diver.jump{animation:jump .7s}
+#eyes{transform-origin:100px 92px;animation:blink 4s infinite}
+.pearl{position:absolute;width:34px;height:34px;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc9de 60%,#b86b9a);animation:float 3s ease-in-out infinite}
+.bubble{position:absolute;bottom:0;border:2px solid #fff8;border-radius:50%;animation:rise 4s linear forwards;pointer-events:none}
+#tip{margin-bottom:12px;min-height:22px}
+.dock{display:flex;gap:8px;width:100%}.dock button{flex:1;padding:14px 4px;background:#fff1e6;border-radius:30px}.dock button:first-child{background:#ff7a66}
+#path{flex:1;position:relative}
+.node{position:absolute;width:74px;height:74px;border-radius:50%;background:#46304f;color:#c9b4cd;font-size:13px;transform:translate(-50%,-50%)}
+.node:hover{transform:translate(-50%,-54%)}.node:active{transform:translate(-50%,-50%) scale(.93)}
+.node.done{background:#2bb3a3;color:#08221f}.node.open{background:#ffd166;color:#2a1630;animation:glow 1.6s infinite}
+.node.sel{outline:4px solid #fff}
+svg.route{position:absolute;inset:0;width:100%;height:100%}
+#sheet{background:#fff1e6;color:#2a1630;border-radius:24px;padding:14px;text-align:center;min-height:128px}#sheet p{margin:4px 0 8px}
+#switch{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes jump{40%{transform:translateY(-50px) rotate(-8deg)}70%{transform:translateY(5px) scale(1.05,.95)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes rise{to{transform:translateY(-420px);opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 0 10px #ffd16633}}
+@media(max-width:1060px){
+ body{justify-content:flex-start}#switch{display:flex;gap:8px}#switch button{background:#fff2;color:#fff}#switch button.on{background:#ff7a66;color:#2a1630}
+ .phone{display:none;width:min(360px,94vw);height:min(660px,calc(100vh - 90px));min-height:560px}.phone.active{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

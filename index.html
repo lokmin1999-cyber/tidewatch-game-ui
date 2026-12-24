@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewatch: game app prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav id="switch"><button data-s="chat">Radio</button><button data-s="hero" class="on">Diver</button><button data-s="map">Reef</button></nav>
+<main>
+ <section class="phone" id="chat">
+  <header><h2>Captain Mira</h2><small>Surface radio</small></header>
+  <div id="log">
+   <p class="in">Which reefs are open today?</p>
+   <p class="in voice"><button id="play" aria-label="Play voice note">▶</button><span id="wave"></span><time>0:08</time></p>
+   <p class="out">Glass Garden. I just cleared it!</p>
+   <p class="in">Nice work. How was the dive?</p>
+   <p class="in" id="rate" aria-label="Rate the dive"></p>
+  </div>
+  <form id="send"><input id="msg" placeholder="Message Mira" autocomplete="off" aria-label="Message"><button>Send</button></form>
+ </section>
+
+ <section class="phone active" id="hero">
+  <div class="stats"><div>Air <i><b id="air"></b></i></div><div>Pearls <strong id="pearls">12</strong></div></div>
+  <h1>Nori</h1><small id="lvl">Level 3 diver</small>
+  <div id="sea">
+   <svg id="diver" viewBox="0 0 200 260" role="button" tabindex="0" aria-label="Tap Nori to jump">
+    <path d="M70 215l-25 35h35l8-30M130 215l25 35h-35l-8-30" fill="#ff7a66"/>
+    <rect x="62" y="135" width="76" height="90" rx="30" fill="#2bb3a3"/>
+    <path d="M65 155q-35 15-30 45M135 155q35 5 32-40" stroke="#2bb3a3" stroke-width="20" fill="none" stroke-linecap="round"/>
+    <circle cx="100" cy="85" r="68" fill="#e9ae4b"/><circle cx="100" cy="88" r="49" fill="#ffd9bd"/>
+    <path d="M55 72q20-45 85-12q-30 0-40-10q-10 20-45 22" fill="#5b2a48"/>
+    <g id="eyes" fill="#2a1630"><ellipse cx="80" cy="92" rx="7" ry="10"/><ellipse cx="120" cy="92" rx="7" ry="10"/></g>
+    <path d="M87 114q13 11 26 0" stroke="#2a1630" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="100" cy="88" r="51" fill="#bff5ff" opacity=".18" stroke="#c98a2c" stroke-width="7"/>
+    <circle cx="100" cy="175" r="14" fill="#e9ae4b"/>
+   </svg>
+   <button class="pearl" style="left:12%;top:20%" aria-label="Collect pearl"></button>
+   <button class="pearl" style="left:80%;top:38%" aria-label="Collect pearl"></button>
+   <button class="pearl" style="left:18%;top:70%" aria-label="Collect pearl"></button>
+  </div>
+  <div id="tip" aria-live="polite">Tap Nori or catch a pearl.</div>
+  <div class="dock"><button data-t="Refill">Refill air</button><button data-t="Train">Train</button><button data-t="Gear">Gear</button></div>
+ </section>
+
+ <section class="phone" id="map">
+  <header><h2>Glass Garden</h2><small id="prog"></small></header>
+  <div id="path"></div>
+  <div id="sheet"><h3 id="name">Choose a stop</h3><p id="desc">Glowing stops are ready to explore.</p><button id="go" hidden>Explore</button></div>
+ </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
